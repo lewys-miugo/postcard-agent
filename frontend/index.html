@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Postcard Agentic Platform</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <p class="kicker">Digital Postcard Startup</p>
+      <h1>Agentic Platform</h1>
+      <p class="sub">Generate postcards, place orders, open support tickets, and monitor AI triage.</p>
+    </header>
+
+    <nav class="role-switch" aria-label="Role selection">
+      <button id="customerTab" class="active">Customer View</button>
+      <button id="adminTab">Admin View</button>
+    </nav>
+
+    <section id="customerView" class="panel active">
+      <h2>Postcard Generation</h2>
+      <div class="grid two">
+        <label>
+          Customer Name <span class="required-marker">*</span>
+          <input id="customerName" required placeholder="e.g. Amina" />
+        </label>
+        <label>
+          Generation Prompt <span class="required-marker">*</span>
+          <textarea id="generationPrompt" rows="3" placeholder="Create a warm birthday postcard for my sister"></textarea>
+        </label>
+      </div>
+      <button id="generateBtn" class="cta">Generate 3 Postcards</button>
+
+      <div id="suggestions" class="cards"></div>
+
+      <div class="grid two top-gap">
+        <label>
+          Edit Chosen Generation
+          <textarea id="editPrompt" rows="2" placeholder="Make it more playful and shorter"></textarea>
+        </label>
+        <div class="actions-col">
+          <button id="refineBtn">Apply Edit Prompt</button>
+          <button id="placeOrderBtn" class="cta">OK, Place Order</button>
+        </div>
+      </div>
+
+      <div id="orderResult" class="result"></div>
+
+      <h2 class="top-gap">Open Support Ticket</h2>
+      <div class="grid two">
+        <label>
+          Customer Name <span class="required-marker">*</span>
+          <input id="ticketCustomerName" placeholder="e.g. Amina" />
+        </label>
+        <label>
+          Order Code <span class="required-marker">*</span>
+          <input id="ticketOrderCode" placeholder="ORD-00001" />
+        </label>
+      </div>
+      <label>
+        Receipt File (optional)
+        <input id="receiptFile" type="file" />
+      </label>
+      <label>
+        Ticket Message <span class="required-marker">*</span>
+        <textarea id="ticketMessage" rows="4" placeholder="Describe your issue and expected resolution"></textarea>
+      </label>
+      <button id="submitTicketBtn" class="cta">Submit Ticket</button>
+      <div id="ticketResult" class="result"></div>
+    </section>
+
+    <section id="adminView" class="panel">
+      <div class="admin-actions">
+        <button id="refreshOrdersBtn">Refresh Orders</button>
+        <button id="refreshTicketsBtn">Refresh Tickets</button>
+      </div>
+
+      <h2>Orders</h2>
+      <div id="ordersTable" class="table-wrap"></div>
+
+      <h2 class="top-gap">Generation Workflow Logs</h2>
+      <p class="hint">Select "View Gen Logs" on any order to inspect postcard generation/refinement steps.</p>
+      <div id="generationLogs" class="logs"></div>
+
+      <h2 class="top-gap">Support Tickets (Classified + Routed)</h2>
+      <div id="ticketsTable" class="table-wrap"></div>
+
+      <h2 class="top-gap">Agent Workflow Logs</h2>
+      <p class="hint">Select "View Logs" on any ticket to inspect the AI/agent decision path.</p>
+      <div id="ticketLogs" class="logs"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+name: postcard_content_qa
+steps:
+  - name: moderate_input
+    retries: 2
+    prompt: |
+      Evaluate postcard text for safety and tone.
+      Return strict JSON only in this shape:
+      {
+        "safe": true,
+        "toxicity": 0,
+        "tone": "friendly",
+        "reason": "brief reason"
+      }
+      Rules:
+      - toxicity must be integer 0-10
+      - tone must be one of: friendly, neutral, offensive
+      - safe should be false if harassment, insults, or threats are present
+
+  - name: validate_rules
+    max_length: 300
+    toxicity_rewrite_threshold: 5
+
+  - name: rewrite_if_needed
+    retries: 2
+
+  - name: verify_output
+    retries: 1
+    max_verified_toxicity: 5
+    prompt: |
+      Re-evaluate this final postcard message.
+      Return strict JSON only with fields: safe, toxicity, tone, reason.
+      Mark safe=false if content includes insults, abusive language, or threats.
+
+  - name: persist_approved

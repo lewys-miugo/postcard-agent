@@ -1,0 +1,23 @@
+name: support_ticket_triage_template
+steps:
+  - name: moderate_input
+    retries: 2
+    prompt: |
+      Classify support text risk and tone.
+      Return strict JSON: safe, toxicity, tone, reason.
+
+  - name: validate_rules
+    max_length: 500
+    toxicity_rewrite_threshold: 6
+
+  - name: rewrite_if_needed
+    retries: 2
+
+  - name: verify_output
+    retries: 1
+    max_verified_toxicity: 5
+    prompt: |
+      Verify the rewritten support reply is safe and professional.
+      Return strict JSON: safe, toxicity, tone, reason.
+
+  - name: persist_approved

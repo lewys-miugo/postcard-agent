@@ -1,0 +1,32 @@
+name: support_ticket_triage
+steps:
+  - name: classify_ticket
+    retries: 2
+    prompt: |
+      Classify this customer support ticket.
+      Return strict JSON only with this schema:
+      {
+        "issue_type": "billing|delivery|design",
+        "urgency": "low|medium|high",
+        "sentiment": "positive|neutral|negative",
+        "confidence": 0.0,
+        "extracted_order_id": "ORD-00000 or null",
+        "refund_requested": true,
+        "reason": "short explanation"
+      }
+      Confidence must be between 0 and 1.
+
+  - name: validate_triage
+    min_confidence: 0.70
+    allowed_categories: [billing, delivery, design]
+
+  - name: route_ticket
+    queue_map:
+      billing: billing
+      delivery: delivery
+      design: design
+      human-review: human-review
+
+  - name: perform_actions
+    api_retries: 3
+    refund_policy_max_days: 14
