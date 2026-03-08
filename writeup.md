@@ -1,9 +1,15 @@
 # Short Write-up
 
-I built an operations-focused mini agentic pipeline for a digital postcard startup: **Customer Support Routing + Refund Triage**, with a simple two-role frontend (customer and admin). Customers can generate postcard drafts, refine one, place an order, then open a support ticket tied to that order. Admins can monitor incoming orders and tickets, including the AI triage outputs and step-by-step workflow logs.
+I built a small automation system for a digital postcard startup. The main workflow is **Customer Support Routing + Refund Triage**. The app has two views: customer and admin.
 
-I chose this workflow because support triage is a high-leverage bottleneck. Assumptions: 120 support tickets/week, 12 minutes manual triage per ticket, and 15% misroute rate. Baseline manual effort is 1,440 minutes/week (24 hours). Automating classification and routing can save 20+ hours/week and reduce misroutes under 5% by enforcing deterministic checks and confidence gates.
+Customers can generate postcard text, edit it, place an order, and then open a support ticket. Admins can see orders, tickets, ticket category, urgency, queue, and workflow logs.
 
-The support pipeline is: input -> LLM classification (issue type, urgency, sentiment, order extraction, confidence) -> deterministic verification (required fields, allowed categories, order format, confidence threshold) -> automated actions (queue routing, acknowledgment call, conditional refund trigger) -> logged outcome. I intentionally handle failure mode where the LLM output is low confidence or malformed: the verification gate routes the ticket to `human-review` and marks fallback usage, rather than trusting a weak model output.
+I chose this workflow because support triage is often slow and repetitive. My assumptions were: 120 tickets per week, 12 minutes manual triage per ticket, and 15% misroute rate. That is 1,440 minutes (24 hours) each week. With automation, this can save about 20+ hours per week and reduce misroutes to below 5%.
 
-The system is reusable via config-driven workflows. Prompts, thresholds, and route maps live in YAML (`workflows/support_triage.yaml`), while a generic runner executes registered steps. This lets the team add additional workflows by changing config, not core orchestration code.
+The support flow is: ticket input -> AI classification -> rule checks -> routing/actions -> logs. The AI step classifies issue type, urgency, sentiment, and refund intent. Then deterministic checks validate required fields, confidence score, and order format. If confidence is too low or output is bad, the ticket is sent to `human-review`.
+
+One important failure case handled is bad or low-confidence AI output. Instead of trusting it, the system falls back to a safer manual route.
+
+The workflow is reusable because prompts and thresholds are stored in `workflows/support_triage.yaml`, and the runner executes steps from config.
+
+I also noticed we cannot create tickets for non-existing orders. Because of that, I added the postcard generation and order placement flow first, so users can place an order before opening a ticket.
