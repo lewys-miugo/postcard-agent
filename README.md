@@ -32,12 +32,23 @@ Reusable orchestration components:
 - `app/steps.py` (step registry + deterministic/LLM steps)
 
 ## Run Locally
-1. Install dependencies:
+1. Clone the repository:
+```bash
+# HTTPS
+git clone https://github.com/lewys-miugo/postcard-agent
+cd postcard-agent
+
+# or SSH
+git clone git@github.com:lewys-miugo/postcard-agent.git
+cd postcard-agent
+```
+
+2. Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
-2. Configure environment (recommended):
+3. Configure environment (recommended):
 ```bash
 cp .env.example .env
 ```
@@ -46,14 +57,14 @@ Set in env or `.env`:
 OPENAI_API_KEY=your_key
 OPENAI_MODEL=gpt-4o-mini
 ```
-If key is missing, deterministic fallbacks are used.
+If key is missing, deterministic fallbacks are used, thus set up key for a fulfilling experience. View open api api docs for instructions [here](https://platform.openai.com/api-keys).
 
-3. Start server:
+4. Start server:
 ```bash
 uvicorn app.main:app --reload
 ```
 
-4. Open:
+5. Open:
 - UI: `http://127.0.0.1:8000/ui`
 - API docs: `http://127.0.0.1:8000/docs`
 
